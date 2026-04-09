@@ -1,2 +1,9 @@
-# ai-content-tools
-Experiments with LLMs, prompt engineering, and AI video generation workflows.
+# AI Content Tools
+
+This repository contains experiments with:
+- Large Language Models (LLMs)
+- Prompt engineering
+- AI video generation (Veo, Grok)
+- Automation workflows
+
+Purpose: testing and building AI-powered content systems.
