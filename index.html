@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анализ рынка дверей — Уфа (MVP)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Анализ рынка дверей (Уфа)</h1>
+    <p class="hint">Без агрессивного парсинга: ручной ввод и безопасная имитация данных по ссылкам.</p>
+
+    <section class="card">
+      <h2>1) Ввод данных</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Ссылки на объявления (по одной в строке)</h3>
+          <textarea id="linksInput" rows="7" placeholder="https://...\nhttps://..."></textarea>
+          <div class="row">
+            <button id="simulateBtn">Добавить из ссылок (безопасная имитация)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Ручное добавление</h3>
+          <div class="form-row"><label>Название</label><input id="titleInput" type="text" placeholder="Дверь ..." /></div>
+          <div class="form-row"><label>Цена, ₽</label><input id="priceInput" type="number" min="0" step="1" placeholder="15000" /></div>
+          <div class="form-row"><label>Тип</label>
+            <select id="typeInput">
+              <option value="межкомнатная">межкомнатная</option>
+              <option value="входная">входная</option>
+            </select>
+          </div>
+          <div class="form-row"><label>Город</label><input id="cityInput" type="text" value="Уфа" /></div>
+          <button id="addManualBtn">Добавить вручную</button>
+        </div>
+      </div>
+
+      <h3>Текущие данные</h3>
+      <table id="rawTable">
+        <thead>
+          <tr><th>#</th><th>Название</th><th>Цена</th><th>Тип</th><th>Город</th><th>Источник</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="analyzeBtn">Анализировать</button>
+        <button id="clearBtn" class="secondary">Очистить</button>
+        <button id="saveCsvBtn" class="secondary">Сохранить CSV</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultsSection">
+      <h2>2) Аналитика</h2>
+      <div id="summaryText"></div>
+      <table id="statsTable">
+        <thead>
+          <tr><th>Категория</th><th>Кол-во</th><th>Средняя</th><th>Мин</th><th>Макс</th><th>Медиана</th><th>Основной диапазон</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="grid-2">
+        <div>
+          <h3>ТОП-5 дешёвых</h3>
+          <ol id="cheapList"></ol>
+        </div>
+        <div>
+          <h3>ТОП-5 дорогих</h3>
+          <ol id="expensiveList"></ol>
+        </div>
+      </div>
+
+      <h3>3) Графики</h3>
+      <div class="chart-wrap"><canvas id="allChart"></canvas></div>
+      <div class="grid-2">
+        <div class="chart-wrap"><canvas id="interiorChart"></canvas></div>
+        <div class="chart-wrap"><canvas id="entryChart"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
